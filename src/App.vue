@@ -1,11 +1,47 @@
-<script setup lang="ts"></script>
+<script setup>
+import { ref, onMounted } from 'vue'
+import PersonCard from './components/PersonCard.vue'
+
+// Daten hier
+const persons = ref([])
+
+onMounted(async () => {
+
+  try {
+    const response = await fetch('https://fakerapi.it/api/v2/persons?_quantity=10')
+    const data = await response.json()
+    persons.value = data.data
+  } catch (err) {
+    console.log("Fehler beim Laden:", err)
+  }
+
+})
+
+</script>
+
+
+
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+
+  <div class="container">
+
+    <PersonCard
+      v-for="p in persons"
+      :key="p.id"
+      :person="p"
+    />
+
+  </div>
+
 </template>
 
-<style scoped></style>
+
+<style>
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+</style>
